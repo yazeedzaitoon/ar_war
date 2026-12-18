@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101812">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AR WAR">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>AR WAR — Prototype</title>
+<style>
+:root{--bg:#101812;--panel:#1b281f;--line:#405344;--lime:#b6e36b;--muted:#aab8aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#26382a,#0b100d 65%);color:#f3f6ef;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:center}h1{font-size:25px;letter-spacing:2px;margin:0;color:var(--lime)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+main{padding:10px 14px 28px;max-width:620px;margin:auto}.panel{background:linear-gradient(145deg,#1d2b21,#121a15);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 10px 30px #0005}
+h2{font-size:16px;margin:0 0 12px;color:var(--lime)}p{color:var(--muted);font-size:13px;line-height:1.7;margin:7px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice,button{border:1px solid var(--line);background:#243329;color:#f4f7ef;border-radius:12px;padding:13px;font:inherit;font-size:14px}.choice.active{border-color:var(--lime);background:#34472c;box-shadow:inset 0 0 0 1px var(--lime)}button.primary{background:var(--lime);color:#172012;border:0;font-weight:800;width:100%;margin-top:12px}
+.hud{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.bar{height:8px;background:#344237;border-radius:9px;overflow:hidden;margin-top:7px}.fill{height:100%;background:var(--lime);width:100%}
+.ar-scene{height:300px;border-radius:14px;border:1px solid #5b705d;background:linear-gradient(#23382c,#111b15);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ar-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#b6e36b66 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#b6e36b66 50%,transparent 50.3%);opacity:.5}
+.target{width:78px;height:130px;border:2px solid #d7efb1;border-radius:40px 40px 12px 12px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#d7efb1;font-size:12px;background:#b6e36b12}
+.cross{position:absolute;z-index:2;width:30px;height:30px;border:1px solid var(--lime);border-radius:50%}.cross:before,.cross:after{content:"";position:absolute;background:var(--lime)}.cross:before{height:1px;width:44px;left:-8px;top:14px}.cross:after{width:1px;height:44px;top:-8px;left:14px}
+.status{position:absolute;top:10px;right:10px;z-index:3;font-size:11px;color:#d9e9d1;background:#0b120dcc;padding:6px 9px;border-radius:8px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.controls button{padding:16px}.danger{background:#533027;border-color:#86513e}.small{font-size:11px;text-align:center;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}.weapon{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #344237;font-size:13px}.weapon:last-child{border:0}
+</style>
+</head>
+<body>
+<header><h1>AR WAR</h1><span class="tag">نسخة تجريبية V0.1</span></header>
+<main>
+<section id="setup">
+ <div class="panel"><h2>جهّز مهمتك</h2><p>اختر نمط اللعب والسلاح. هذه نسخة أولية لتجربة واجهة اللعبة ونظام النقاط، وليست تتبع AR حقيقياً بعد.</p>
+  <h2>نمط اللعب</h2><div class="grid" id="modes"><button class="choice active" data-value="تدريب فردي">تدريب فردي</button><button class="choice" data-value="تحدي الأصدقاء">تحدي الأصدقاء</button></div>
+  <h2 style="margin-top:16px">السلاح</h2><div class="grid" id="weapons"><button class="choice active" data-value="بندقية هجومية">بندقية هجومية</button><button class="choice" data-value="قناصة">قناصة</button><button class="choice" data-value="رشاش">رشاش</button><button class="choice" data-value="مسدس">مسدس</button></div>
+  <button class="primary" id="start">ابدأ المهمة</button>
+ </div>
+ <div class="panel"><h2>الأسلحة والتطوير</h2><div class="weapon"><span>بندقية هجومية</span><b>متوازن</b></div><div class="weapon"><span>قناصة</span><b>مدى أعلى</b></div><div class="weapon"><span>رشاش</span><b>إطلاق سريع</b></div><div class="weapon"><span>مسدس</span><b>خفيف</b></div><p>التطويرات واللعب الجماعي الحقيقي قيد التطوير في المراحل القادمة.</p></div>
+</section>
+<section id="game" class="hidden">
+ <div class="panel"><div class="hud"><span id="modeLabel">تدريب فردي</span><span>النقاط: <b id="score">0</b></span><span>الذخيرة: <b id="ammo">12</b></span></div><div class="bar"><div class="fill" id="health"></div></div><p id="weaponLabel">السلاح: بندقية هجومية</p></div>
+ <div class="ar-scene"><span class="status" id="cameraStatus">وضع محاكاة — الكاميرا غير مفعّلة</span><div class="target">هدف تدريبي</div><div class="cross"></div></div>
+ <div class="controls"><button class="primary" id="fire">إطلاق تجريبي</button><button id="reload">تعبئة الذخيرة</button><button id="back" class="danger">إنهاء المهمة</button><button id="cam">فحص دعم الكاميرا</button></div>
+ <p class="small" id="feedback">اضغط إطلاق لتجربة احتساب النقاط.</p>
+</section>
+<div class="small">للتجربة فقط — لا تستخدم اللعبة أثناء الحركة قرب الطرق أو الأماكن الخطرة.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function setupChoices(id){document.querySelectorAll('#'+id+' .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active')}))}
+setupChoices('modes');setupChoices('weapons');
+let score=0,ammo=12,health=100;
+$('start').onclick=()=>{score=0;ammo=12;health=100;$('score').textContent=score;$('ammo').textContent=ammo;$('health').style.width='100%';$('modeLabel').textContent=document.querySelector('#modes .active').dataset.value;$('weaponLabel').textContent='السلاح: '+document.querySelector('#weapons .active').dataset.value;$('setup').classList.add('hidden');$('game').classList.remove('hidden')};
+$('fire').onclick=()=>{if(ammo<1){$('feedback').textContent='خلصت الذخيرة — عبّي قبل المتابعة.';return}ammo--;score+=10;$('ammo').textContent=ammo;$('score').textContent=score;$('feedback').textContent='إصابة تدريبية! +10 نقاط. (محاكاة فقط)'};
+$('reload').onclick=()=>{ammo=12;$('ammo').textContent=ammo;$('feedback').textContent='تمت تعبئة الذخيرة التجريبية.'};
+$('back').onclick=()=>{$('game').classList.add('hidden');$('setup').classList.remove('hidden')};
+$('cam').onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia){$('cameraStatus').textContent='الكاميرا غير مدعومة في هذا السياق';return}try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});stream.getTracks().forEach(t=>t.stop());$('cameraStatus').textContent='تم السماح بالكاميرا — لا يوجد تتبع AR بعد'}catch(e){$('cameraStatus').textContent='لم يتم منح إذن الكاميرا'}};
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
