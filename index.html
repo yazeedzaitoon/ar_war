@@ -1,63 +1,124 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101812">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AR WAR">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>AR WAR — Prototype</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b120e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AR WAR">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>AR WAR V0.3</title>
 <style>
-:root{--bg:#101812;--panel:#1b281f;--line:#405344;--lime:#b6e36b;--muted:#aab8aa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#26382a,#0b100d 65%);color:#f3f6ef;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
-header{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:center}h1{font-size:25px;letter-spacing:2px;margin:0;color:var(--lime)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
-main{padding:10px 14px 28px;max-width:620px;margin:auto}.panel{background:linear-gradient(145deg,#1d2b21,#121a15);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 10px 30px #0005}
-h2{font-size:16px;margin:0 0 12px;color:var(--lime)}p{color:var(--muted);font-size:13px;line-height:1.7;margin:7px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice,button{border:1px solid var(--line);background:#243329;color:#f4f7ef;border-radius:12px;padding:13px;font:inherit;font-size:14px}.choice.active{border-color:var(--lime);background:#34472c;box-shadow:inset 0 0 0 1px var(--lime)}button.primary{background:var(--lime);color:#172012;border:0;font-weight:800;width:100%;margin-top:12px}
-.hud{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.bar{height:8px;background:#344237;border-radius:9px;overflow:hidden;margin-top:7px}.fill{height:100%;background:var(--lime);width:100%}
-.ar-scene{height:300px;border-radius:14px;border:1px solid #5b705d;background:linear-gradient(#23382c,#111b15);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.ar-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#b6e36b66 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#b6e36b66 50%,transparent 50.3%);opacity:.5}
-.target{width:78px;height:130px;border:2px solid #d7efb1;border-radius:40px 40px 12px 12px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;color:#d7efb1;font-size:12px;background:#b6e36b12}
-.cross{position:absolute;z-index:2;width:30px;height:30px;border:1px solid var(--lime);border-radius:50%}.cross:before,.cross:after{content:"";position:absolute;background:var(--lime)}.cross:before{height:1px;width:44px;left:-8px;top:14px}.cross:after{width:1px;height:44px;top:-8px;left:14px}
-.status{position:absolute;top:10px;right:10px;z-index:3;font-size:11px;color:#d9e9d1;background:#0b120dcc;padding:6px 9px;border-radius:8px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.controls button{padding:16px}.danger{background:#533027;border-color:#86513e}.small{font-size:11px;text-align:center;color:var(--muted);margin-top:12px}
-.hidden{display:none!important}.weapon{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #344237;font-size:13px}.weapon:last-child{border:0}
+:root{--bg:#09110d;--panel:#17251c;--panel2:#203329;--line:#405b48;--lime:#b8eb68;--muted:#a8b9aa;--red:#e27b5e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263c2c,#09110d 68%);color:#f3f7ef;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 10px;display:flex;justify-content:space-between;align-items:center}h1{font-size:26px;letter-spacing:2px;color:var(--lime);margin:0}.tag,.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+main{max-width:680px;margin:auto;padding:8px 14px calc(28px + env(safe-area-inset-bottom))}.panel{background:linear-gradient(145deg,#1c3023,#101a14);border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 10px 28px #0005}
+h2{font-size:17px;color:var(--lime);margin:0 0 12px}h3{font-size:14px;color:var(--lime);margin:16px 0 9px}p,.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice,button,select{border:1px solid var(--line);background:#263a2d;color:#f4f7ef;border-radius:13px;padding:13px;font:inherit;font-size:14px}.choice.active{border-color:var(--lime);background:#344c30;box-shadow:inset 0 0 0 1px var(--lime)}
+button.primary{background:var(--lime);color:#172012;border:0;font-weight:850;width:100%}button:disabled{opacity:.45}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1711;border:1px solid #344b39;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;color:var(--lime);font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.bar{height:9px;background:#344237;border-radius:9px;overflow:hidden;margin:7px 0}.fill{height:100%;background:var(--lime);width:100%;transition:width .2s}
+.arena{height:340px;border-radius:15px;border:1px solid #607b61;position:relative;overflow:hidden;background:linear-gradient(#294335,#17281d 62%,#101a14);display:flex;align-items:center;justify-content:center}
+.arena.camera{background:#111}#camera{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;display:none}#targetLayer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.target{width:86px;height:145px;border:2px solid var(--lime);border-radius:42px 42px 14px 14px;background:#b8eb681b;display:flex;align-items:center;justify-content:center;color:#e4f8c8;font-weight:700;text-shadow:0 2px 5px #000;box-shadow:0 0 20px #b8eb6840;position:absolute;cursor:pointer;user-select:none}
+.target:after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--lime);border-radius:50%;top:12px}
+.target.hit{opacity:.25;transform:scale(.9)}.aim{position:absolute;left:50%;top:50%;width:34px;height:34px;border:1px solid var(--lime);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}.aim:before,.aim:after{content:"";position:absolute;background:var(--lime)}.aim:before{height:1px;width:52px;left:-10px;top:16px}.aim:after{width:1px;height:52px;top:-10px;left:16px}
+.status{position:absolute;top:10px;right:10px;background:#061009d9;border-radius:9px;padding:7px 9px;font-size:11px;color:#e4f4d6;z-index:3}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.controls button{min-height:50px}.danger{background:#4a2b24;border-color:#8a5140}.hidden{display:none!important}
+.weapon{padding:11px 0;border-bottom:1px solid #34483a;display:flex;justify-content:space-between;gap:10px;font-size:13px}.weapon:last-child{border:0}.small{text-align:center;font-size:11px;color:var(--muted);margin:12px 0}
+.notice{padding:10px;border-radius:11px;background:#263a2d;color:#d9e9d1;font-size:12px;line-height:1.6}.xp{color:var(--lime);font-weight:800}
 </style>
 </head>
 <body>
-<header><h1>AR WAR</h1><span class="tag">نسخة تجريبية V0.1</span></header>
+<header><h1>AR WAR</h1><span class="tag">FIELD BUILD · V0.3</span></header>
 <main>
-<section id="setup">
- <div class="panel"><h2>جهّز مهمتك</h2><p>اختر نمط اللعب والسلاح. هذه نسخة أولية لتجربة واجهة اللعبة ونظام النقاط، وليست تتبع AR حقيقياً بعد.</p>
-  <h2>نمط اللعب</h2><div class="grid" id="modes"><button class="choice active" data-value="تدريب فردي">تدريب فردي</button><button class="choice" data-value="تحدي الأصدقاء">تحدي الأصدقاء</button></div>
-  <h2 style="margin-top:16px">السلاح</h2><div class="grid" id="weapons"><button class="choice active" data-value="بندقية هجومية">بندقية هجومية</button><button class="choice" data-value="قناصة">قناصة</button><button class="choice" data-value="رشاش">رشاش</button><button class="choice" data-value="مسدس">مسدس</button></div>
-  <button class="primary" id="start">ابدأ المهمة</button>
+<section id="home">
+ <div class="panel">
+  <div class="row"><h2>مركز القيادة</h2><span class="pill">نسخة تجريبية</span></div>
+  <div class="stats"><div class="stat"><b id="level">1</b><span>المستوى</span></div><div class="stat"><b id="homeXP">0</b><span>XP</span></div><div class="stat"><b id="best">0</b><span>أفضل نتيجة</span></div></div>
+  <div class="bar"><div class="fill" id="xpBar"></div></div><p>جهّز عتادك وابدأ تدريباً افتراضياً. تقدمك محفوظ على هذا الجهاز.</p>
+  <h3>نمط المهمة</h3><div class="grid" id="modes">
+   <button class="choice active" data-mode="training">تدريب فردي</button><button class="choice" data-mode="timed">تحدي الوقت</button>
+   <button class="choice" data-mode="waves">موجات الأهداف</button><button class="choice" data-mode="free">تدريب حر</button>
+  </div>
+  <h3>اختيار السلاح</h3><div class="grid" id="weapons">
+   <button class="choice active" data-weapon="rifle">بندقية هجومية</button><button class="choice" data-weapon="sniper">قناصة</button>
+   <button class="choice" data-weapon="smg">رشاش</button><button class="choice" data-weapon="pistol">مسدس</button>
+  </div>
+  <button class="primary" id="start" style="margin-top:14px">ابدأ المهمة</button>
  </div>
- <div class="panel"><h2>الأسلحة والتطوير</h2><div class="weapon"><span>بندقية هجومية</span><b>متوازن</b></div><div class="weapon"><span>قناصة</span><b>مدى أعلى</b></div><div class="weapon"><span>رشاش</span><b>إطلاق سريع</b></div><div class="weapon"><span>مسدس</span><b>خفيف</b></div><p>التطويرات واللعب الجماعي الحقيقي قيد التطوير في المراحل القادمة.</p></div>
+ <div class="panel"><h2>ترسانة الأسلحة</h2><div id="arsenal"></div><div class="notice">العملات وفتح الترقيات تجريبية ومحفوظة محلياً. لا توجد مشتريات حقيقية.</div></div>
+ <div class="panel"><h2>مميزات النسخة</h2><p>• كاميرا خلفية اختيارية مع أهداف تدريب افتراضية فوق الصورة.</p><p>• ذخيرة وصحة ونقاط ووقت وموجات أهداف.</p><p>• خبرة ومستويات وأفضل نتيجة وترقيات محفوظة.</p><p>• تعمل كنسخة ويب قابلة للتثبيت بعد نشرها عبر HTTPS.</p></div>
 </section>
 <section id="game" class="hidden">
- <div class="panel"><div class="hud"><span id="modeLabel">تدريب فردي</span><span>النقاط: <b id="score">0</b></span><span>الذخيرة: <b id="ammo">12</b></span></div><div class="bar"><div class="fill" id="health"></div></div><p id="weaponLabel">السلاح: بندقية هجومية</p></div>
- <div class="ar-scene"><span class="status" id="cameraStatus">وضع محاكاة — الكاميرا غير مفعّلة</span><div class="target">هدف تدريبي</div><div class="cross"></div></div>
- <div class="controls"><button class="primary" id="fire">إطلاق تجريبي</button><button id="reload">تعبئة الذخيرة</button><button id="back" class="danger">إنهاء المهمة</button><button id="cam">فحص دعم الكاميرا</button></div>
- <p class="small" id="feedback">اضغط إطلاق لتجربة احتساب النقاط.</p>
+ <div class="panel">
+  <div class="row"><b id="modeName">تدريب فردي</b><span class="pill" id="weaponName">بندقية هجومية</span></div>
+  <div class="stats" style="margin-top:10px"><div class="stat"><b id="score">0</b><span>النقاط</span></div><div class="stat"><b id="ammo">12</b><span>الذخيرة</span></div><div class="stat"><b id="timer">∞</b><span>الوقت</span></div></div>
+  <div class="row" style="margin-top:12px"><span class="muted">الطاقة</span><b id="healthText">100%</b></div><div class="bar"><div class="fill" id="health"></div></div>
+  <div class="row"><span class="muted">الموجة</span><b id="wave">1</b><span class="muted">الإصابات</span><b id="hits">0</b></div>
+ </div>
+ <div class="arena" id="arena"><video id="camera" autoplay playsinline muted></video><div id="targetLayer"><button class="target" id="target">هدف تدريبي</button></div><div class="aim"></div><span class="status" id="camStatus">ساحة محاكاة</span></div>
+ <div class="controls"><button class="primary" id="fire">إطلاق تجريبي</button><button id="reload">تعبئة الذخيرة</button><button id="cameraBtn">تشغيل الكاميرا</button><button id="pause">إيقاف مؤقت</button><button class="danger" id="end" style="grid-column:1/-1">إنهاء المهمة</button></div>
+ <p class="small" id="feedback">المس الهدف أو اضغط إطلاق للتدريب. محاكاة آمنة فقط.</p>
 </section>
-<div class="small">للتجربة فقط — لا تستخدم اللعبة أثناء الحركة قرب الطرق أو الأماكن الخطرة.</div>
+<div class="small">لا تستخدم اللعبة أثناء عبور الطرق أو قرب المركبات أو في أماكن غير آمنة. الأهداف افتراضية وليست أشخاصاً حقيقيين.</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-function setupChoices(id){document.querySelectorAll('#'+id+' .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active')}))}
-setupChoices('modes');setupChoices('weapons');
-let score=0,ammo=12,health=100;
-$('start').onclick=()=>{score=0;ammo=12;health=100;$('score').textContent=score;$('ammo').textContent=ammo;$('health').style.width='100%';$('modeLabel').textContent=document.querySelector('#modes .active').dataset.value;$('weaponLabel').textContent='السلاح: '+document.querySelector('#weapons .active').dataset.value;$('setup').classList.add('hidden');$('game').classList.remove('hidden')};
-$('fire').onclick=()=>{if(ammo<1){$('feedback').textContent='خلصت الذخيرة — عبّي قبل المتابعة.';return}ammo--;score+=10;$('ammo').textContent=ammo;$('score').textContent=score;$('feedback').textContent='إصابة تدريبية! +10 نقاط. (محاكاة فقط)'};
-$('reload').onclick=()=>{ammo=12;$('ammo').textContent=ammo;$('feedback').textContent='تمت تعبئة الذخيرة التجريبية.'};
-$('back').onclick=()=>{$('game').classList.add('hidden');$('setup').classList.remove('hidden')};
-$('cam').onclick=async()=>{if(!navigator.mediaDevices?.getUserMedia){$('cameraStatus').textContent='الكاميرا غير مدعومة في هذا السياق';return}try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});stream.getTracks().forEach(t=>t.stop());$('cameraStatus').textContent='تم السماح بالكاميرا — لا يوجد تتبع AR بعد'}catch(e){$('cameraStatus').textContent='لم يتم منح إذن الكاميرا'}};
-</script>
-<script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const weapons={
+ rifle:{name:"بندقية هجومية",damage:1,ammo:12,price:0,desc:"متوازنة"},
+ sniper:{name:"قناصة",damage:2,ammo:5,price:120,desc:"نقاط أعلى لكل إصابة"},
+ smg:{name:"رشاش",damage:1,ammo:20,price:90,desc:"مخزن أكبر"},
+ pistol:{name:"مسدس",damage:1,ammo:8,price:0,desc:"خفيف وسهل"}
+};
+const modes={training:"تدريب فردي",timed:"تحدي الوقت",waves:"موجات الأهداف",free:"تدريب حر"};
+let save=JSON.parse(localStorage.getItem("arwar-save")||'{"xp":0,"coins":0,"best":0,"unlocked":["rifle","pistol"],"upgrades":{}}');
+let mode="training",weapon="rifle",ammo=12,score=0,health=100,hits=0,wave=1,time=60,paused=false,interval=null,stream=null,targetHP=1;
+function persist(){localStorage.setItem("arwar-save",JSON.stringify(save));updateHome()}
+function level(){return Math.floor(save.xp/100)+1}
+function updateHome(){
+ $("level").textContent=level();$("homeXP").textContent=save.xp;$("best").textContent=save.best;
+ $("xpBar").style.width=(save.xp%100)+"%";
+ $("arsenal").innerHTML=Object.entries(weapons).map(([k,w])=>`<div class="weapon"><span>${w.name} · ${w.desc}</span><b>${save.unlocked.includes(k)?"متاح":w.price+" عملة"}</b></div>`).join("");
+}
+function choose(group,attr){document.querySelectorAll("#"+group+" .choice").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+group+" .choice").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(attr==="mode")mode=b.dataset.mode;else weapon=b.dataset.weapon})}
+choose("modes","mode");choose("weapons","weapon");
+$("start").onclick=()=>{
+ if(!save.unlocked.includes(weapon)){weapon="rifle";document.querySelector('[data-weapon="rifle"]').classList.add("active");}
+ score=0;health=100;hits=0;wave=1;paused=false;ammo=weapons[weapon].ammo;time=60;targetHP=1;
+ $("modeName").textContent=modes[mode];$("weaponName").textContent=weapons[weapon].name;
+ $("game").classList.remove("hidden");$("home").classList.add("hidden");$("feedback").textContent="ابدأ التدريب!";
+ draw();spawnTarget();if(mode==="timed"||mode==="waves")startClock();
+};
+function draw(){
+ $("score").textContent=score;$("ammo").textContent=ammo;$("health").style.width=health+"%";$("healthText").textContent=health+"%";$("hits").textContent=hits;$("wave").textContent=wave;$("timer").textContent=mode==="free"?"∞":time+"ث";
+}
+function spawnTarget(){
+ const t=$("target");t.classList.remove("hit");t.style.left=(12+Math.random()*65)+"%";t.style.top=(15+Math.random()*52)+"%";t.textContent="هدف "+(hits+1);targetHP=weapon==="sniper"?2:1;
+}
+function hit(){
+ if(paused)return;if(ammo<=0){$("feedback").textContent="الذخيرة انتهت — أعد التعبئة.";return}
+ ammo--;let damage=weapons[weapon].damage;targetHP-=damage;
+ if(targetHP<=0){score+=weapon==="sniper"?25:10;hits++;save.xp+=10;save.coins+=5;$("feedback").textContent="إصابة افتراضية ناجحة! +10 XP و +5 عملات.";spawnTarget();
+  if(mode==="waves"&&hits%5===0){wave++;health=Math.min(100,health+10);$("feedback").textContent="موجة جديدة! استعد للتحدي."}
+ }else{$("feedback").textContent="الهدف يحتاج إصابة إضافية."}
+ draw();persist();
+}
+$("fire").onclick=hit;$("target").onclick=hit;
+$("reload").onclick=()=>{ammo=weapons[weapon].ammo;draw();$("feedback").textContent="تمت تعبئة الذخيرة."};
+function startClock(){clearInterval(interval);interval=setInterval(()=>{if(paused)return;time--;draw();if(time<=0){clearInterval(interval);finish()}},1000)}
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"متابعة":"إيقاف مؤقت";$("feedback").textContent=paused?"المهمة متوقفة مؤقتاً":"تم استئناف المهمة."};
+async function cameraToggle(){
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$("camera").srcObject=null;$("camera").style.display="none";$("arena").classList.remove("camera");$("camStatus").textContent="ساحة محاكاة";$("cameraBtn").textContent="تشغيل الكاميرا";return}
+ if(!navigator.mediaDevices?.getUserMedia){$("feedback").textContent="الكاميرا تحتاج Safari عبر HTTPS.";return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("camera").srcObject=stream;$("camera").style.display="block";$("arena").classList.add("camera");$("camStatus").textContent="كاميرا مباشرة · الأهداف محاكاة";$("cameraBtn").textContent="إيقاف الكاميرا";$("feedback").textContent="الكاميرا تعمل. الأهداف المعروضة طبقة محاكاة وليست تتبع AR حقيقياً."}
+ catch(e){$("feedback").textContent="تعذر تشغيل الكاميرا. تأكد من الإذن وافتح الموقع عبر HTTPS."}
+}
+$("cameraBtn").onclick=cameraToggle;
+function finish(){
+ clearInterval(interval);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ save.best=Math.max(save.best,score);save.xp+=Math.floor(score/5);persist();
+ $("feedback").textContent="انتهت المهمة — نتيجتك "+score+" نقطة. حصلت على خبرة إضافية.";
+ $("game").classList.add("hidden");$("home").classList.remove("hidden");
+}
+$("end").onclick=finish;
+updateHome();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
